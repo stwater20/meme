@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f2">
+<title>貓梗製造所｜免費貓咪梗圖產生器</title>
+<meta name="description" content="挑一張傻眼、厭世或暴走的貓咪，自己加字、換字型、拖曳字幕，下載沒有浮水印的 PNG 或 JPG。也能用自己的照片，編輯全在瀏覽器完成。">
+<link rel="canonical" href="https://meme.sectools.tw/">
+<link rel="icon" href="cat.svg" type="image/svg+xml">
+<meta property="og:title" content="貓梗製造所｜貓咪梗圖產生器">
+<meta property="og:description" content="幫貓咪配上你的心聲，存成一張梗圖。">
+<meta property="og:image" content="https://meme.sectools.tw/img/36413969.jpg">
+<meta property="og:url" content="https://meme.sectools.tw/">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="img/36413969.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="cats.js"></script><script defer src="editor.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<h1><img src="cat.svg" width="51" height="47" alt="">貓梗製造所</h1>
+<nav><button id="sources" class="link" type="button"><i data-i="book"></i>圖片來源</button>
+<button class="btn" id="upload"><i data-i="upload"></i>上傳圖片</button></nav>
+<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="fontFile" accept=".woff,.woff2,.otf,.ttf" hidden>
+</div></header>
+<main class="wrap studio">
+<aside class="panel gallery" id="gallery">
+<div class="heading"><h2><i data-i="gallery"></i>選張貓圖</h2><span id="count"></span><button class="icon mobile" aria-label="關閉圖庫" id="closeGallery"><i data-i="close"></i></button></div>
+<div id="filters" class="filters" role="group" aria-label="依心情找圖"></div>
+<div class="grid" id="grid" aria-label="可用的貓圖"></div>
+<button id="shuffle" class="btn pale"><i data-i="dice"></i>隨機換貓</button>
+</aside>
+<section class="workbench" aria-label="梗圖畫布">
+<div class="tools">
+<button class="btn mobile" id="showGallery"><i data-i="gallery"></i>換貓圖</button>
+<div class="ratios" id="ratios" role="group" aria-label="畫布比例">
+<button data-r="1" aria-pressed="true" title="正方形">1:1</button>
+<button data-r="0" aria-pressed="false">原圖</button>
+<button data-r="0.8" aria-pressed="false" title="直式">4:5</button>
+<button data-r="1.77777778" aria-pressed="false" title="橫式">16:9</button>
+</div>
+<div class="actions"><button id="undo" class="icon" aria-label="復原" title="復原" disabled><i data-i="undo"></i></button><button id="redo" class="icon" aria-label="重做" title="重做" disabled><i data-i="redo"></i></button><button class="icon" id="reset" title="重設這張梗圖" aria-label="重設這張梗圖"><i data-i="reset"></i></button></div>
+</div>
+<div class="stage" id="stage"><canvas id="canvas" width="1080" height="1080" tabindex="0" aria-label="梗圖預覽，拖曳文字或以方向鍵移動"></canvas><div class="loading" id="loadMsg" role="status">讀取圖片中…</div></div>
+<div class="under"><span><i data-i="move"></i>拖曳文字或底圖調整位置</span><span id="dims"></span></div>
+</section>
+<section class="panel edit" aria-label="字幕編輯">
+<div class="heading"><h2><i data-i="type"></i>加上文字</h2><button id="add" class="link"><i data-i="plus"></i>加一行</button></div>
+<div class="layers" id="layers" role="group" aria-label="文字圖層"></div>
+<div class="writing"><textarea id="caption" aria-label="字幕內容" rows="2" maxlength="140" placeholder="寫點什麼吧…" spellcheck="false"></textarea>
+<button id="suggest" class="link" title="替換目前這行的文字"><i data-i="spark"></i>換句梗</button><button class="icon" id="remove" title="刪除這行" aria-label="刪除這行"><i data-i="trash"></i></button></div>
+<div class="setting"><label for="font">字型</label><button class="link muted" id="importFont"><i data-i="plus"></i>載入字型</button></div>
+<div class="fontrow"><select id="font" aria-label="字型"><option value="sans">經典粗黑</option><option value="serif">明體</option><option value="kai">楷體</option><option value="mono">等寬體</option><option value="impact">Impact 英文</option></select>
+<button class="small" aria-pressed="true" id="bold" aria-label="粗體" title="粗體"><b>B</b></button>
+<button class="small" aria-pressed="false" id="italic" aria-label="斜體" title="斜體"><em>I</em></button></div>
+<div class="range"><label for="size">字級</label><input id="size" type="range" min="28" max="240" step="2" value="118"><output for="size" id="sizeV"></output></div>
+<div class="range"><label for="width">描邊</label><input id="width" type="range" min="0" max="30" value="12"><output for="width" id="widthV"></output></div>
+<div class="setting colors"><label>字色<input id="fill" type="color" value="#ffffff"></label><label>邊色<input id="stroke" type="color" value="#141414"></label>
+<div class="swatches" id="swatches" aria-label="文字配色"></div></div>
+<div class="position" id="position" role="group" aria-label="文字位置"><span>位置</span><button data-y=".13">上方</button><button data-y=".5">中間</button><button data-y=".87">下方</button></div>
+<div class="export">
+<div class="savebar"><button id="copy" title="複製 PNG 圖片" class="btn" aria-label="複製圖片"><i data-i="copy"></i></button>
+<div class="download"><button id="save" disabled><i data-i="download"></i>下載梗圖</button><select id="format" aria-label="下載格式"><option>PNG</option><option>JPG</option></select></div></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span><i data-i="lock"></i>照片和字型都留在你的瀏覽器</span><span><a href="https://github.com/stwater20/meme" target="_blank" rel="noopener">GitHub ↗</a><a href="https://sectools.tw/" target="_blank" rel="noopener">SecTools.tw ↗</a></span></footer>
+<dialog id="picker" aria-label="挑選貓咪底圖"></dialog>
+<dialog id="credits"><div class="heading"><h2>圖片來源</h2><button id="closeSource" class="icon" aria-label="關閉圖片來源"><i data-i="close"></i></button></div>
+<p>內建照片來自 Wikimedia Commons。每張都有作者標記的 <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant" target="_blank" rel="noopener">CC0</a> 或公眾領域釋出聲明。點圖名查看原始頁面與授權。</p>
+<p>自己上傳的圖片和字型，請確認有權使用。匯出檔只包含畫布上的圖文。</p>
+<div id="sourceList"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>請啟用 JavaScript 來編輯並下載貓咪梗圖。</noscript>
+</body></html>

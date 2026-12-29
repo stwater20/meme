@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meme.sectools.tw/sitemap.xml
