@@ -75,7 +75,10 @@ output{font:600 13px ui-monospace,monospace;text-align:center;background:#f2f0ea
 .download{display:flex;flex:1;min-width:0;background:var(--yellow);border-radius:11px;border:var(--border);box-shadow:2px 2px var(--ink);align-items:center;height:48px}
 .download button{font-size:16px;font-weight:850;flex:1;height:100%}
 .download select{font:700 13px Arial,sans-serif;background:none;border:0;border-left:1px solid #201e1b80;height:26px;padding:0 5px;max-width:75px;margin-right:6px}
-footer{margin-top:26px;padding:0 1px 22px}footer a{text-decoration:none;margin-left:12px}footer a:hover{text-decoration:underline}
+footer{margin-top:22px;padding:0 1px 22px}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.footer-links{gap:16px}
+.support{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;color:var(--ink);background:#fff5cf;border:1.5px solid var(--ink);border-radius:9px;box-shadow:1.5px 1.5px var(--ink);font-size:13px;font-weight:750;white-space:nowrap}
+.support:hover{background:var(--yellow);text-decoration:none}.support svg{width:17px;height:17px}
 dialog{padding:0;color:var(--ink);width:min(94%,580px);max-height:88dvh;background:white;border:var(--border);border-radius:17px;box-shadow:4px 5px var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#201e1b88}
 body:has(dialog[open]){overflow:hidden}
 #credits{padding:0 20px 20px}
@@ -103,4 +106,5 @@ body:has(dialog[open]){overflow:hidden}
 footer{font-size:11px;margin-top:22px;flex-direction:column;gap:8px;padding-bottom:calc(94px + env(safe-area-inset-bottom))}#toast{bottom:calc(85px + env(safe-area-inset-bottom))}
 }
 @media(max-width:390px){.wrap{width:calc(100% - 20px)}h1{font-size:18px}h1 img{width:32px}.ratios button{font-size:11px;padding:0 4px}.tools{gap:4px}.actions .icon{width:26px}#showGallery svg{display:none}#sources{font-size:11px}nav{gap:8px}.swatches button{width:26px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:345px){h1{font-size:16px;gap:4px}h1 img{width:28px}#upload{padding-inline:7px}.footer-links{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

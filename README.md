@@ -1,4 +1,4 @@
-# 貓梗製造所
+# 貓咪梗圖製造所
 
 [開啟網站](https://meme.sectools.tw/) · [查閱 24 張貓圖的來源與授權](SOURCES.md)
 

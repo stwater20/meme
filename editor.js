@@ -3,6 +3,7 @@ const el = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const icons = {
+  coffee:'M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3',
   book:'M12 6C9 4 5 4 2 5v14q5-2 10 0 5-2 10 0V5q-5-2-10 1v13',
   upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
   gallery:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16.5 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
@@ -111,7 +112,7 @@ el('sources').onclick=()=>{
   [...CATS].sort((a,b)=>Number(b.id===state.key)-Number(a.id===state.key)).forEach(t=>{
     const line=document.createElement('div'),img=new Image(),info=document.createElement('div'),a=document.createElement('a'),label=document.createElement('small');
     line.className='credit';img.src='thumb/'+t.thumb;img.alt='';img.loading='lazy';
-    a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=t.alt+' ↗';
+    a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=t.alt;
     label.textContent=t.author+' · '+(t.license==='CC0'?'CC0 1.0':'公眾領域（PD-self）');
     info.append(a,label);line.append(img,info);list.append(line);
   });
